@@ -1,1155 +1,695 @@
-;;; init.el --- Emacs-Kick --- A feature rich Emacs config for (neo)vi(m)mers -*- lexical-binding: t; -*-
-;; Author: Rahul Martim Juliato
+;;; init.el --- minimal-emacs.d init.el -*- lexical-binding: t; -*-
 
-;; Version: 0.4.0
-;; Package-Requires: ((emacs "30.1"))
-;; License: GPL-2.0-or-later
+;; Copyright (C) 2024-2026 James Cherti | https://www.jamescherti.com/contact/
+
+;; Author: James Cherti <https://www.jamescherti.com/contact/>
+;; URL: https://github.com/jamescherti/minimal-emacs.d
+;; Package-Requires: ((emacs "29.1"))
+;; Keywords: maint
+;; Version: 1.5.2
+;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;;; Commentary:
-;; =====================================================================
-;; ==================== READ THIS BEFORE CONTINUING ====================
-;; =====================================================================
+;; The minimal-emacs.d project is a lightweight and optimized Emacs base
+;; (init.el and early-init.el) that gives you full control over your
+;; configuration. It provides better defaults, an optimized startup, and a clean
+;; foundation for building your own vanilla Emacs setup.
 ;;
-;;                      ⣠⣶⣿⣿⣶⡄         ⠀⣀⣤⣄⡀
-;;                      ⣿⣿⣿⣿λ⣿         ⣾)⣿⣿⣿⡆
-;;                      ⠹⢿⣿⣿⡿⠃        ⠀⣿⣿⣿⣿⣿⡏⢀⣀⡀
-;;                      ⣠⣤⣦⡄           ⠈⠛⠿⣟⣋⣼⣽⣾⣽⣦⡀⠀
-;;                      ⣼⣿⣷⣾⡽⡄       ⣴⣶⣶⣿⣿⣿⡿⢿⣟⣽⣾⣿⣿⣦
-;;                     ⣸⣿⣿⣾⣿⣿⣮⣤⣤⣤⣤⡀  ⠻⣿⡯⠽⠿⠛⠛⠉⠉⢿⣿⣿⣿⣿⣷
-;;                     ⣿⣿⢻⣿⣿⣿⣛⡿⠿⠟⠛⠁⣀⣠⣤⣤⣶⣶⣶⣶⣷⣶ ⠀⠻⣿⣿⣿⣿⣇
-;;                     ⢻⣿⡆⢿⣿⣿⣿⣿⣤⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟ ⣠⣶⣿⣿⣿⣿
-;;                     ⠈⠛⠃⠈⢿⣿⣿⣿⣿⣿⣿⠿⠟⠛⠋⠉     ⣠⣾⣿⣿⣿⠟⠋
-;;                          ⠙⢿⣿⣿⡏         ⠀⣴⣿⣿⣿⠟
-;;                           ⢸E⣿⡇         ⣼⣿⣿⣿
-;;                           ⢸M⣿⣿        ⢸⣿⣿⣿
-;;                           ⢸A⣿⣿        ⠸⣿⣿
-;;                           ⢸C⣿⣿
-;;                           ⣼S⣿⡇
-;;                          ⠀⠻⣿⡿
-;; =====================================================================
-;; =====================================================================
-
-;; What is Emacs-Kick?
+;; Building the minimal-emacs.d init.el and early-init.el was the result of
+;; extensive research and testing to fine-tune the best parameters and
+;; optimizations for an Emacs configuration.
 ;;
-;; Emacs-Kick is `not' a distribution.
-;;
-;; Emacs-Kick is a starting point for your own configuration.  The goal
-;; is that you can read every line of code, top-to-bottom, understand
-;; what your configuration is doing, and modify it to suit your needs.
-;;
-;; Once you've done that, you can start exploring, configuring, and
-;; tinkering to make Emacs your own! That might mean leaving Emacs
-;; Kick just the way it is for a while or immediately breaking it into
-;; modular pieces.  It's up to you!
-;;
-;; If you don't know anything about Emacs Lisp, I recommend taking
-;; some time to read through a guide.
-;; One possible example which will only take 10-15 minutes:
-;; - https://learnxinyminutes.com/docs/elisp/
-;;
-;; After understanding a bit more about Emacs Lisp, you can use `M-x
-;; info RET` (info) for a reference on how Emacs integrates it.
-;;
-;;
-;; Emacs-Kick Guide:
-;;
-;; Well, this config ASSUMES you already knows (neo)vi(m) bindings,
-;; and the bases of how it works.  This is the `Emacs config for
-;; vimmers'.  So, if you're not familiar with it, go for
-;; `kickstart.nvim', get used to it, and than come back.
-;;
-;; On Emacs, help can be found multiple ways.
-;; With this config, the leader key is SPC.
-;; - <leader> h i opens the info (Also `M-x info RET')
-;; - <leader> h v explores available variables
-;; - <leader> h f explores available functions
-;; - <leader> h k describes what a key does
-;;
-;; If, at any time you need to find some functionality, Emacs `M-x'
-;; (Meta is alt on most cases, option or command), works like a
-;; command pallete, you can for example type `M-x quit' and be
-;; presented with various options to quit Emacs.
-;;
-;; Once you've completed that, you can continue working through
-;; `AND READING' the rest of the kickstart configuration.
-;;
-;; I have left several comments throughout the configuration.  These
-;; are hints about where to find more information about the relevant
-;; settings, packages, or Emacs features used in Emacs-Kick.
-;;
-;; Feel free to delete them once you know what you're doing, but they
-;; should serve as a guide for when you are first encountering a few
-;; different constructs in your Emacs config.
-;;
-;; If you encounter any errors while installing Emacs-Kick,
-;; check the *Messages* buffer for more information. You can switch
-;; buffers using `<leader> SPC`, and all option menus can be navigated
-;; with `C-p` and `C-n`.
-;;
-;; I hope you enjoy your Emacs journey,
-;; - Rahul
-;;
-;; P.S.  You can delete this when you're done too.  It's your config
-;; now! :)
-
+;; Do not modify this file; instead, modify pre-init.el or post-init.el.
 
 ;;; Code:
 
-;; Performance Hacks
-;; Emacs is an Elisp interpreter, and when running programs or packages,
-;; it can occasionally experience pauses due to garbage collection.
-;; By increasing the garbage collection threshold, we reduce these pauses
-;; during heavy operations, leading to smoother performance.
-(setq gc-cons-threshold #x40000000)
+;;; Load pre-init.el
 
-;; Set the maximum output size for reading process output, allowing for larger data transfers.
-(setq read-process-output-max (* 1024 1024 4))
+(if (fboundp 'minimal-emacs-load-user-init)
+    (when minimal-emacs-load-pre-init
+      (minimal-emacs-load-user-init "pre-init.el"))
+  (error "The early-init.el file failed to load"))
 
-;; Disable JIT native compilation during normal usage.
-;; All native compilation is handled upfront during installation
-;; (e.g., via `ek-reinstall.sh' or `ek/first-install').
-;; This prevents Emacs from compiling packages in the background
-;; while you're working, which can cause occasional stutters.
-(setq native-comp-jit-compilation nil)
-;; If you find Emacs slow for your usage, JIT native compilation increases
-;; performance dramatically.  Its default behavior, however, can be confusing
-;; for newcomers since it compiles things in the background unpredictably.
-;; To enable it, change the value above to `t'.  After that, every time you
-;; first use a feature, JIT will compile it in the background, so expect
-;; things to be sluggish for a bit.  Once everything is compiled, it's
-;; speed all the way.
+;;; Before package
 
-;; Do I really need a speedy startup?
-;; Well, this config launches Emacs in about ~0.3 seconds,
-;; which, in modern terms, is a miracle considering how fast it starts
-;; with external packages.
-;; It wasn’t until the recent introduction of tools for lazy loading
-;; that a startup time of less than 20 seconds was even possible.
-;; Other fast startup methods were introduced over time.
-;; You may have heard of people running Emacs as a server,
-;; where you start it once and open multiple clients instantly connected to that server.
-;; Some even run Emacs as a systemd or sysV service, starting when the machine boots.
-;; While this is a great way of using Emacs, we WON’T be doing that here.
-;; I think 0.3 seconds is fast enough to avoid issues that could arise from
-;; running Emacs as a server, such as 'What version of Node is my LSP using?'.
-;; Again, this setup configures Emacs much like how a Vimmer would configure Neovim.
+(setq
+ ;; The initial buffer is created during startup even in non-interactive
+ ;; sessions, and its major mode is fully initialized. Modes like `text-mode',
+ ;; `org-mode', or even the default `lisp-interaction-mode' load extra packages
+ ;; and run hooks, which can slow down startup.
+ ;;
+ ;; Using `fundamental-mode' for the initial buffer to avoid unnecessary
+ ;; startup overhead.
+ initial-major-mode 'fundamental-mode
+ initial-scratch-message nil
 
-;; Emacs comes with a built-in package manager (`package.el'), and we'll use it
-;; when it makes sense. However, `straight.el' is a bit more user-friendly and
-;; reproducible, especially for newcomers and shareable configs like emacs-kick.
-;; So we bootstrap it here.
-(setq package-enable-at-startup nil) ;; Disables the default package manager.
+ ;; Set-language-environment sets default-input-method, which is unwanted.
+ default-input-method nil
 
-;; Bootstraps `straight.el'
-(setq straight-check-for-modifications nil)
-(defvar bootstrap-version)
-(let ((bootstrap-file
-       (expand-file-name
-        "straight/repos/straight.el/bootstrap.el"
-        (or (bound-and-true-p straight-base-dir)
-            user-emacs-directory)))
-      (bootstrap-version 7))
-  (unless (file-exists-p bootstrap-file)
-    (with-current-buffer
-        (url-retrieve-synchronously
-         "https://raw.githubusercontent.com/radian-software/straight.el/develop/install.el"
-         'silent 'inhibit-cookies)
-      (goto-char (point-max))
-      (eval-print-last-sexp)))
-  (load bootstrap-file nil 'nomessage))
-(straight-use-package '(project :type built-in))
-(straight-use-package 'use-package)
+ ;; Ask the user whether to terminate asynchronous compilations on exit.
+ ;; This prevents native compilation from leaving temporary files in /tmp.
+ native-comp-async-query-on-exit t
 
+ ;; Allow for shorter responses: "y" for yes and "n" for no.
+ read-answer-short t
+ revert-buffer-quick-short-answers t)
 
-;; In Emacs, a package is a collection of Elisp code that extends the editor's functionality,
-;; much like plugins do in Neovim. We need to import this package to add package archives.
-(require 'package)
+;; Allow for shorter responses: "y" for yes and "n" for no.
+(if (boundp 'use-short-answers)
+    (setq use-short-answers t)
+  (advice-add 'yes-or-no-p :override #'y-or-n-p))
 
-;; Add MELPA (Milkypostman's Emacs Lisp Package Archive) to the list of package archives.
-;; This allows you to install packages from this widely-used repository, similar to how
-;; pip works for Python or npm for Node.js. While Emacs comes with ELPA (Emacs Lisp
-;; Package Archive) configured by default, which contains packages that meet specific
-;; licensing criteria, MELPA offers a broader range of packages and is considered the
-;; standard for Emacs users. You can also add more package archives later as needed.
-(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+;;; package.el
 
-;; Define a global customizable variable `ek-use-nerd-fonts' to control the use of
-;; Nerd Fonts symbols throughout the configuration. This boolean variable allows
-;; users to easily enable or disable the use of symbols from Nerd Fonts, providing
-;; flexibility in appearance settings. By setting it to `t', we enable Nerd Fonts
-;; symbols; setting it to `nil' would disable them.
-(defcustom ek-use-nerd-fonts t
-  "Configuration for using Nerd Fonts Symbols."
-  :type 'boolean
-  :group 'appearance)
+(when (and (bound-and-true-p minimal-emacs-package-initialize-and-refresh)
+           (not (bound-and-true-p byte-compile-current-file)))
+  ;; Initialize and refresh package contents again if needed
+  (package-initialize)
+  (unless package-archive-contents
+    (package-refresh-contents))
+  (when (and (version< emacs-version "29.1")
+             (not (package-installed-p 'use-package)))
+    (package-install 'use-package))
+  (require 'use-package))
 
+;;; Misc
 
-;; From now on, you'll see configurations using the `use-package` macro, which
-;; allows us to organize our Emacs setup in a modular way. These configurations
-;; look like this:
-;;
-;; (use-package some-package
-;;   :ensure t     ;; Ensure the package is installed (used with package.el).
-;;   :straight t   ;; Use straight.el to install and manage this package.
-;;   :config       ;; Configuration settings for the package.
-;;   ;; Additional settings can go here.
-;; )
-;;
-;; This approach simplifies package management, enabling us to easily control
-;; both built-in (first-party) and external (third-party) packages. While Emacs
-;; is a vast and powerful editor, using `use-package`—especially in combination
-;; with `straight.el`—helps streamline our configuration for better organization,
-;; reproducibility, and customization. As we proceed, you'll see smaller
-;; `use-package` declarations for specific packages, which will help us enable
-;; the desired features and improve our workflow.
+(setq undo-limit (* 13 160000)
+      undo-strong-limit (* 13 240000)
+      undo-outer-limit (* 13 24000000)
 
+      whitespace-line-column nil  ; Use the value of `fill-column'.
 
-;;; EMACS
-;;  This is biggest one. Keep going, plugins (oops, I mean packages) will be shorter :)
-(use-package emacs
-  :ensure nil
-  :custom                                         ;; Set custom variables to configure Emacs behavior.
-  (auto-fill-mode)
-  (blink-cursor-mode)
-  (auto-save-default nil)                         ;; Disable automatic saving of buffers.
-  (column-number-mode t)                          ;; Display the column number in the mode line.
-  (create-lockfiles nil)                          ;; Prevent the creation of lock files when editing.
-  (delete-by-moving-to-trash t)                   ;; Move deleted files to the trash instead of permanently deleting them.
-  (delete-selection-mode 1)                       ;; Enable replacing selected text with typed text.
-  (display-line-numbers-type 'relative)           ;; Use relative line numbering in programming modes.
-  (global-auto-revert-non-file-buffers t)         ;; Automatically refresh non-file buffers.
-  (history-length 25)                             ;; Set the length of the command history. (indent-tabs-mode nil)                          ;; Disable the use of tabs for indentation (use spaces instead).
-  (inhibit-startup-message t)                     ;; Disable the startup message when Emacs launches.
-  (initial-scratch-message "")                    ;; Clear the initial message in the *scratch* buffer.
-  (ispell-dictionary "en_US")                     ;; Set the default dictionary for spell checking.
-  (make-backup-files nil)                         ;; Disable creation of backup files.
-  (pixel-scroll-precision-mode t)                 ;; Enable precise pixel scrolling.
-  (pixel-scroll-precision-use-momentum nil)       ;; Disable momentum scrolling for pixel precision.
-  (ring-bell-function 'ignore)                    ;; Disable the audible bell.
-  (split-width-threshold 300)                     ;; Prevent automatic window splitting if the window width exceeds 300 pixels.
-  (switch-to-buffer-obey-display-actions t)       ;; Make buffer switching respect display actions.
-  (tab-always-indent 'complete)                   ;; Make the TAB key complete text instead of just indenting.
-  (tab-width 4)                                   ;; Set the tab width to 4 spaces.
-  (truncate-lines t)                              ;; Enable line truncation to avoid wrapping long lines.
-  (use-dialog-box nil)                            ;; Disable dialog boxes in favor of minibuffer prompts.
-  (use-short-answers t)                           ;; Use short answers in prompts for quicker responses (y instead of yes)
-  (warning-minimum-level :emergency)              ;; Set the minimum level of warnings to display.
-  (global-visual-line-mode t)
+      ;; Disable ellipsis when printing s-expressions in the message buffer
+      eval-expression-print-length nil
+      eval-expression-print-level nil
 
-  :hook                                           ;; Add hooks to enable specific features in certain modes.
-  (prog-mode . display-line-numbers-mode)         ;; Enable line numbers in programming modes.
+      ;; This directs gpg-agent to use the minibuffer for passphrase entry
+      epg-pinentry-mode 'loopback
 
-  :config
-  ;; By default emacs gives you access to a lot of *special* buffers, while navigating with [b and ]b,
-  ;; this might be confusing for newcomers. This settings make sure ]b and [b will always load a
-  ;; file buffer. To see all buffers use <leader> SPC, <leader> b l, or <leader> b i.
-  (defun skip-these-buffers (_window buffer _bury-or-kill)
-    "Function for `switch-to-prev-buffer-skip'."
-    (string-match "\\*[^*]+\\*" (buffer-name buffer)))
-  (setq switch-to-prev-buffer-skip 'skip-these-buffers)
-  (add-to-list 'default-frame-alist '(fullscreen . maximized))
+      ;; By default, Emacs stores sensitive authinfo credentials as unencrypted
+      ;; text in your home directory. Use GPG to encrypt the authinfo file for
+      ;; enhanced security.
+      auth-sources '("~/.authinfo.gpg")
 
-  ;; columns
+      ;; Speed up 'find-library' and reduce completion clutter by excluding
+      ;; internal helper files. This provides a library-focused list.
+      find-library-include-other-files nil
 
+      ;; Disable evaluation of `eval' forms in file-local variables. This
+      ;; reduces the risk of executing untrusted code when opening files.
+      enable-local-eval nil)
 
+;;  `prettify-symbols-mode': Show unprettified symbol at point
+(setq prettify-symbols-unprettify-at-point 'right-edge)
 
-  ;; Save manual customizations to a separate file instead of cluttering `init.el'.
-  ;; You can M-x customize, M-x customize-group, or M-x customize-themes, etc.
-  ;; The saves you do manually using the Emacs interface would overwrite this file.
-  ;; The following makes sure those customizations are in a separate file.
-  (setq custom-file (locate-user-emacs-file "custom-vars.el")) ;; Specify the custom file path.
-  (load custom-file 'noerror 'nomessage)                       ;; Load the custom file quietly, ignoring errors.
+;;; Minibuffer
 
-  (set-face-attribute 'default nil :height 150)
+(setq enable-recursive-minibuffers t ; Allow nested minibuffers
 
-  ;; Makes Emacs vertical divisor the symbol │ instead of |.
-  (set-display-table-slot standard-display-table 'vertical-border (make-glyph-code ?│))
+      ;; Keep the cursor out of the read-only portions of the.minibuffer
+      minibuffer-prompt-properties
+      '(read-only t intangible t cursor-intangible t face minibuffer-prompt))
+(add-hook 'minibuffer-setup-hook #'cursor-intangible-mode)
 
-  :init                        ;; Initialization settings that apply before the package is loaded.
-  (tool-bar-mode -1)           ;; Disable the tool bar for a cleaner interface.
-  (menu-bar-mode -1)           ;; Disable the menu bar for a more streamlined look.
+;;; Display and user interface
 
-  (when scroll-bar-mode
-    (scroll-bar-mode -1))      ;; Disable the scroll bar if it is active.
+;; By default, Emacs "updates" its ui more often than it needs to
+(setq which-func-update-delay 1.0)
+(with-no-warnings
+  ;; Obsolete in >= 30.1
+  (setq idle-update-delay which-func-update-delay))
 
-  (global-hl-line-mode -1)     ;; Disable highlight of the current line
-  (global-auto-revert-mode 1)  ;; Enable global auto-revert mode to keep buffers up to date with their corresponding files.
-  (recentf-mode 1)             ;; Enable tracking of recently opened files.
-  (savehist-mode 1)            ;; Enable saving of command history.
-  (save-place-mode 1)          ;; Enable saving the place in files for easier return.
-  (winner-mode 1)              ;; Enable winner mode to easily undo window configuration changes.
-  (xterm-mouse-mode 1)         ;; Enable mouse support in terminal mode.
-  (file-name-shadow-mode 1)    ;; Enable shadowing of filenames for clarity.
+(defalias #'view-hello-file #'ignore)  ; Never show the hello file
 
-  ;; Set the default coding system for files to UTF-8.
-  (modify-coding-system-alist 'file "" 'utf-8)
+(setq
+ ;; No beeping or blinking
+ visible-bell nil
+ ring-bell-function #'ignore
 
-  ;; Add a hook to run code after Emacs has fully initialized.
-  (add-hook 'after-init-hook
-            (lambda ()
-              (message "Emacs has fully loaded. This code runs after startup.")
+ ;; Position underlines at the descent line instead of the baseline.
+ x-underline-at-descent-line t
 
-              ;; Insert a welcome message in the *scratch* buffer displaying loading time and activated packages.
-              (with-current-buffer (get-buffer-create "*scratch*")
-                (insert (format
-                         ";;    Welcome to Emacs!
-;;
-;;    Loading time : %s
-;;    Packages     : %s
-"
-                         (emacs-init-time)
-                         (length (hash-table-keys straight--recipe-cache))))))))
+ truncate-string-ellipsis "..."
 
+ display-time-default-load-average nil ; Omit load average
 
-;;; WINDOW
-;; This section configures window management in Emacs, enhancing the way buffers
-;; are displayed for a more efficient workflow. The `window' use-package helps
-;; streamline how various buffers are shown, especially those related to help,
-;; diagnostics, and completion.
-;;
-;; Note: I have left some commented-out code below that may facilitate your
-;; Emacs journey later on. These configurations can be useful for displaying
-;; other types of buffers in side windows, allowing for a more organized workspace.
-(use-package window
-  :ensure nil       ;; This is built-in, no need to fetch it.
-  :custom
-  (display-buffer-alist
-   '(
-     ;; ("\\*.*e?shell\\*"
-     ;;  (display-buffer-in-side-window)
-     ;;  (window-height . 0.25)
-     ;;  (side . bottom)
-     ;;  (slot . -1))
+ ;; Force the mouse to paste text at the active cursor position.
+ mouse-yank-at-point t)
 
-     ("\\*\\(Backtrace\\|Warnings\\|Compile-Log\\|[Hh]elp\\|Messages\\|Bookmark List\\|Ibuffer\\|Occur\\|eldoc.*\\)\\*"
-      (display-buffer-in-side-window)
-      (window-height . 0.25)
-      (side . bottom)
-      (slot . 0))
+;;; Show-paren
 
-     ;; Example configuration for the LSP help buffer,
-     ;; keeps it always on bottom using 25% of the available space:
-     ("\\*\\(lsp-help\\)\\*"
-      (display-buffer-in-side-window)
-      (window-height . 0.25)
-      (side . bottom)
-      (slot . 0))
+(setq show-paren-delay 0.1
+      show-paren-highlight-openparen t
+      show-paren-when-point-inside-paren t
+      show-paren-when-point-in-periphery t)
 
-     ;; Configuration for displaying various diagnostic buffers on
-     ;; bottom 25%:
-     ("\\*\\(Flymake diagnostics\\|xref\\|ivy\\|Swiper\\|Completions\\)"
-      (display-buffer-in-side-window)
-      (window-height . 0.25)
-      (side . bottom)
-      (slot . 1))
-     )))
+;;; Buffer management
 
+(setq custom-buffer-done-kill t
 
-;;; DIRED
-;; In Emacs, the `dired' package provides a powerful and built-in file manager
-;; that allows you to navigate and manipulate files and directories directly
-;; within the editor. If you're familiar with `oil.nvim', you'll find that
-;; `dired' offers similar functionality natively in Emacs, making file
-;; management seamless without needing external plugins.
+      ;; Disable auto-adding a new line at the bottom when scrolling.
+      next-line-add-newlines nil
 
-;; This configuration customizes `dired' to enhance its usability. The settings
-;; below specify how file listings are displayed, the target for file operations,
-;; and associations for opening various file types with their respective applications.
-;; For example, image files will open with `feh', while audio and video files
-;; will utilize `mpv'.
-(use-package dired
-  :ensure nil                                                ;; This is built-in, no need to fetch it.
-  :custom
-  (dired-listing-switches "-lah --group-directories-first")  ;; Display files in a human-readable format and group directories first.
-  (dired-dwim-target t)                                      ;; Enable "do what I mean" for target directories.
-  (dired-guess-shell-alist-user
-   '(("\\.\\(png\\|jpe?g\\|tiff\\)" "feh" "xdg-open" "open") ;; Open image files with `feh' or the default viewer.
-     ("\\.\\(mp[34]\\|m4a\\|ogg\\|flac\\|webm\\|mkv\\)" "mpv" "xdg-open" "open") ;; Open audio and video files with `mpv'.
-     (".*" "open" "xdg-open")))                              ;; Default opening command for other files.
-  (dired-kill-when-opening-new-dired-buffer t)               ;; Close the previous buffer when opening a new `dired' instance.
-  :config
-  (when (eq system-type 'darwin)
-    (let ((gls (executable-find "gls")))                     ;; Use GNU ls on macOS if available.
-      (when gls
-        (setq insert-directory-program gls)))))
+      ;; This setting forces Emacs to save bookmarks immediately after each
+      ;; change. Benefit: you never lose bookmarks if Emacs crashes.
+      bookmark-save-flag 1
 
+      uniquify-buffer-name-style 'forward)
 
-;;; ERC
-;; In this section, we introduce ERC (Emacs Relay Chat), a built-in IRC client
-;; that allows you to engage in real-time chat directly within Emacs. While
-;; we're aiming to maintain functionality similar to Neovim, it's important to
-;; recognize that Emacs is often viewed as more than just a text editor. Many
-;; users leverage Emacs for a variety of tasks beyond editing text: from watching
-;; videos and listening to music, to managing emails and even serving as a window
-;; manager in Xorg, freeing themselves from traditional desktop environments.
-;;
-;; While this kickstarter focuses on essential configurations, I wanted to present
-;; ERC as a glimpse into Emacs's versatility. With ERC, you can seamlessly connect
-;; to IRC channels and interact with communities without leaving your editor.
-(use-package erc
-  :defer t ;; Load ERC when needed rather than at startup. (Load it with `M-x erc RET')
-  :custom
-  (erc-join-buffer 'window)                                        ;; Open a new window for joining channels.
-  (erc-hide-list '("JOIN" "PART" "QUIT"))                          ;; Hide messages for joins, parts, and quits to reduce clutter.
-  (erc-timestamp-format "[%H:%M]")                                 ;; Format for timestamps in messages.
-  (erc-autojoin-channels-alist '((".*\\.libera\\.chat" "#emacs"))));; Automatically join the #emacs channel on Libera.Chat.
+;;; `display-line-numbers-mode'
 
+(setq-default display-line-numbers-width 3
+              display-line-numbers-widen t)
 
-;;; ISEARCH
-;; In this configuration, we're setting up isearch, Emacs's incremental search feature.
-;; Since we're utilizing Vim bindings, keep in mind that classic Vim search commands
-;; (like `/' and `?') are not bound in the same way. Instead, you'll need to use
-;; the standard Emacs shortcuts:
-;; - `C-s' to initiate a forward search
-;; - `C-r' to initiate a backward search
-;; The following settings enhance the isearch experience:
-(use-package isearch
-  :ensure nil                                  ;; This is built-in, no need to fetch it.
-  :config
-  (setq isearch-lazy-count t)                  ;; Enable lazy counting to show current match information.
-  (setq lazy-count-prefix-format "(%s/%s) ")   ;; Format for displaying current match count.
-  (setq lazy-count-suffix-format nil)          ;; Disable suffix formatting for match count.
-  (setq search-whitespace-regexp ".*?")        ;; Allow searching across whitespace.
-  :bind (("C-s" . isearch-forward)             ;; Bind C-s to forward isearch.
-         ("C-r" . isearch-backward)))          ;; Bind C-r to backward isearch.
+;;; imenu
 
+;; Automatically rescan the buffer for Imenu entries when `imenu' is invoked
+;; This ensures the index reflects recent edits.
+(setq-default imenu-auto-rescan t)
+
+;; Prevent truncation of long function names in `imenu' listings
+(setq imenu-max-item-length 160)
+
+;;; Tramp
+
+(setq tramp-verbose 1
+      remote-file-name-inhibit-cache 50
+      ;; Disable lockfiles and auto-saves for remote files to eliminate lag
+      remote-file-name-inhibit-locks t
+      remote-file-name-inhibit-auto-save-visited t)
+
+;;; Files
+
+(setq
+ ;; Delete by moving to trash in interactive mode
+ delete-by-moving-to-trash (not noninteractive)
+ remote-file-name-inhibit-delete-by-moving-to-trash t
+
+ ;; Ignoring this is acceptable since it will redirect to the buffer regardless.
+ find-file-suppress-same-file-warnings t
+
+ ;; Automatically resolve symlinks to their true paths. This sets the correct
+ ;; working directory so C-x C-f opens in the right folder and version control
+ ;; tools recognize the Git repository.
+ find-file-visit-truename t
+
+ ;; Automatically follow a symlink to its source if that source is managed
+ ;; by a version control system, rather than asking for permission.
+ vc-follow-symlinks t
+
+ ;; Prefer vertical splits over horizontal ones
+ split-width-threshold 170
+ split-height-threshold nil
+
+ ;; Increase threshold for large-file warning to reduce prompts when opening
+ ;; moderately large files while still preserving safeguards for large files.
+ large-file-warning-threshold (* 100 1024 1024)) ; 100 Mb
+
+;;; comint (general command interpreter in a window)
+
+(setq ansi-color-for-comint-mode t ; Renders native ANSI colors in the shell
+      comint-prompt-read-only t
+      comint-buffer-maximum-size 4096
+      ;; Move the cursor to the bottom when the process prints new output
+      comint-move-point-for-output t
+      ;; Scroll the window viewport down when new output arrives
+      comint-scroll-to-bottom-on-output t
+      ;; Snap the view back down to the prompt the moment you start typing
+      comint-scroll-to-bottom-on-input t)
+
+;;; Compilation
+
+(setq compilation-ask-about-save nil
+      compilation-always-kill t
+      ;; Parse up to 2048 characters per line in compilation buffers. This
+      ;; safely catches deep errors and long paths without risking hangs.
+      compilation-max-output-line-length 2048
+      compilation-scroll-output 'first-error
+
+      ;; Skip confirmation prompts when creating a new file or buffer
+      confirm-nonexistent-file-or-buffer nil)
+
+;; Add the ANSI color filter to the compilation filter hook to apply colors
+;; immediately during compilation output processing.
+(add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
+
+;;; Backup files
+
+(setq
+ ;; Disable the creation of lockfiles (e.g., .#filename).
+ ;; Modern workflows rely on `global-auto-revert-mode' to handle external file
+ ;; changes gracefully, making the restrictive nature of lockfiles unnecessary.
+ create-lockfiles nil
+
+ ;; Disable backup files (e.g., filename~). Note that `auto-save-default'
+ ;; remains enabled by default. Even with `make-backup-files' backups disabled,
+ ;; Emacs will still generate temporary recovery files (e.g., #filename#) for
+ ;; unsaved buffers. This protects your active work from sudden crashes while
+ ;; ensuring the file system is cleaned up immediately upon a successful save.
+ make-backup-files nil
+
+ backup-directory-alist `(("." . ,(expand-file-name "backup" user-emacs-directory)))
+ tramp-backup-directory-alist backup-directory-alist
+ backup-by-copying-when-linked t
+ backup-by-copying t  ; Backup by copying rather renaming
+ delete-old-versions t  ; Delete excess backup versions silently
+ version-control t  ; Use version numbers for backup files
+ kept-new-versions 5
+ kept-old-versions 5)
 
 ;;; VC
-;; The VC (Version Control) package is included here for awareness and completeness.
-;; While its support for Git is limited and generally considered subpar, it is good to know
-;; that it exists and can be used for other version control systems like Mercurial,
-;; Subversion, and Bazaar.
-;; Magit, which is often regarded as the "father" of Neogit, will be configured later
-;; for an enhanced Git experience.
-;; The keybindings below serve as a reminder of some common VC commands.
-;; But don't worry, you can always use `M-x command' :)
-(use-package vc
-  :ensure nil                        ;; This is built-in, no need to fetch it.
-  :defer t
-  :bind
-  (("C-x v d" . vc-dir)              ;; Open VC directory for version control status.
-   ("C-x v =" . vc-diff)             ;; Show differences for the current file.
-   ("C-x v D" . vc-root-diff)        ;; Show differences for the entire repository.
-   ("C-x v v" . vc-next-action))     ;; Perform the next version control action.
-  :config
-  ;; Better colors for <leader> g b  (blame file)
-  (setq vc-annotate-color-map
-        '((20 . "#f5e0dc")
-          (40 . "#f2cdcd")
-          (60 . "#f5c2e7")
-          (80 . "#cba6f7")
-          (100 . "#f38ba8")
-          (120 . "#eba0ac")
-          (140 . "#fab387")
-          (160 . "#f9e2af")
-          (180 . "#a6e3a1")
-          (200 . "#94e2d5")
-          (220 . "#89dceb")
-          (240 . "#74c7ec")
-          (260 . "#89b4fa")
-          (280 . "#b4befe"))))
-
-
-;;; SMERGE
-;; Smerge is included for resolving merge conflicts in files. It provides a simple interface
-;; to help you keep changes from either the upper or lower version during a merge.
-;; This package is built-in, so there's no need to fetch it separately.
-;; The keybindings below did not needed to be setted, are here just to show
-;; you how to work with it in case you are curious about it.
-(use-package smerge-mode
-  :ensure nil                                  ;; This is built-in, no need to fetch it.
-  :defer t
-  :bind (:map smerge-mode-map
-              ("C-c ^ u" . smerge-keep-upper)  ;; Keep the changes from the upper version.
-              ("C-c ^ l" . smerge-keep-lower)  ;; Keep the changes from the lower version.
-              ("C-c ^ n" . smerge-next)        ;; Move to the next conflict.
-              ("C-c ^ p" . smerge-previous)))  ;; Move to the previous conflict.
-
-
-;;; ELDOC
-;; Eldoc provides helpful inline documentation for functions and variables
-;; in the minibuffer, enhancing the development experience. It can be particularly useful
-;; in programming modes, as it helps you understand the context of functions as you type.
-;; This package is built-in, so there's no need to fetch it separately.
-;; The following line enables Eldoc globally for all buffers.
-(use-package eldoc
-  :ensure nil                                ;; This is built-in, no need to fetch it.
-  :config
-  (setq eldoc-idle-delay 0)                  ;; Automatically fetch doc help
-  (setq eldoc-echo-area-use-multiline-p nil) ;; We use the "K" floating help instead
-                                             ;; set to t if you want docs on the echo area
-  (setq eldoc-echo-area-display-truncation-message nil)
-  :init
-  (global-eldoc-mode))
-
-
-;;; FLYMAKE
-;; Flymake is an on-the-fly syntax checking extension that provides real-time feedback
-;; about errors and warnings in your code as you write. This can greatly enhance your
-;; coding experience by catching issues early. The configuration below activates
-;; Flymake mode in programming buffers.
-(use-package flymake
-  :ensure nil          ;; This is built-in, no need to fetch it.
-  :defer t
-  :hook (prog-mode . flymake-mode)
-  :custom
-  (flymake-margin-indicators-string
-   '((error "!»" compilation-error) (warning "»" compilation-warning)
-     (note "»" compilation-info))))
-
-
-;;; ORG-MODE
-;; Org-mode is a powerful system for organizing and managing your notes,
-;; tasks, and documents in plain text. It offers features like task management,
-;; outlining, scheduling, and much more, making it a versatile tool for
-;; productivity. The configuration below simply defers loading Org-mode until
-;; it's explicitly needed, which can help speed up Emacs startup time.
-(use-package org
-  :ensure nil     ;; This is built-in, no need to fetch it.
-  :defer t)       ;; Defer loading Org-mode until it's needed.
-
-
-;; ORG-ROAM
-(use-package emacsql
-  :ensure t)
-
-(use-package magit-section
-  :ensure t)
-
-(setq org-roam-directory (file-truename "~/notes"))
-
-(org-roam-db-autosync-mode)
-
-;;; WHICH-KEY
-;; `which-key' is an Emacs package that displays available keybindings in a
-;; popup window whenever you partially type a key sequence. This is particularly
-;; useful for discovering commands and shortcuts, making it easier to learn
-;; Emacs and improve your workflow. It helps users remember key combinations
-;; and reduces the cognitive load of memorizing every command.
-(use-package which-key
-  :ensure nil     ;; This is built-in, no need to fetch it.
-  :defer t        ;; Defer loading Which-Key until after init.
-  :hook
-  (after-init . which-key-mode)) ;; Enable which-key mode after initialization.
-
-
-;;; ==================== EXTERNAL PACKAGES ====================
-
-;; ELCORD 
-
-(unless (package-installed-p 'elcord)
-  (package-install 'elcord))
-
-(require 'elcord)
-(elcord-mode)
-
-;; COLORSCHEME
-
-(unless (package-installed-p 'gruvbox-theme)
-  (package-install 'gruvbox-theme))
-
-(load-theme 'gruvbox-dark-hard)
-
-;; WEBMODE
-
-
-(use-package web-mode
-  :ensure t
-  :mode
-  (("\\.phtml\\'" . web-mode)
-   ("\\.php\\'" . web-mode)
-   ("\\.tpl\\'" . web-mode)
-   ("\\.[agj]sp\\'" . web-mode)
-   ("\\.as[cp]x\\'" . web-mode)
-   ("\\.erb\\'" . web-mode)
-   ("\\.mustache\\'" . web-mode)
-   ("\\.djhtml\\'" . web-mode)
-   ("\\.html\\'" . web-mode)))
-
-(setq web-mode-engines-alist
-      '(("django"    . "\\.html\\'"))
-)
-
-
-
-;; (setq web-mode-engines-alist
-;;       '(("django"    . "\\.html?\\'")))
-
-;;; VERTICO
-;; Vertico enhances the completion experience in Emacs by providing a
-;; vertical selection interface for both buffer and minibuffer completions.
-;; Unlike traditional minibuffer completion, which displays candidates
-;; in a horizontal format, Vertico presents candidates in a vertical list,
-;; making it easier to browse and select from multiple options.
-;;
-;; In buffer completion, `switch-to-buffer' allows you to select from open buffers.
-;; Vertico streamlines this process by displaying the buffer list in a way that
-;; improves visibility and accessibility. This is particularly useful when you
-;; have many buffers open, allowing you to quickly find the one you need.
-;;
-;; In minibuffer completion, such as when entering commands or file paths,
-;; Vertico helps by showing a dynamic list of potential completions, making
-;; it easier to choose the correct one without typing out the entire string.
-(use-package vertico
-  :ensure t
-  :straight t
-  :hook
-  (after-init . vertico-mode)           ;; Enable vertico after Emacs has initialized.
-  :custom
-  (vertico-count 10)                    ;; Number of candidates to display in the completion list.
-  (vertico-resize nil)                  ;; Disable resizing of the vertico minibuffer.
-  (vertico-cycle nil)                   ;; Do not cycle through candidates when reaching the end of the list.
-  :config
-  ;; Customize the display of the current candidate in the completion list.
-  ;; This will prefix the current candidate with “» ” to make it stand out.
-  ;; Reference: https://github.com/minad/vertico/wiki#prefix-current-candidate-with-arrow
-  (advice-add #'vertico--format-candidate :around
-              (lambda (orig cand prefix suffix index _start)
-                (setq cand (funcall orig cand prefix suffix index _start))
-                (concat
-                 (if (= vertico--index index)
-                     (propertize "» " 'face '(:foreground "#80adf0" :weight bold))
-                   "  ")
-                 cand))))
-
-
-;;; ORDERLESS
-;; Orderless enhances completion in Emacs by allowing flexible pattern matching.
-;; It works seamlessly with Vertico, enabling you to use partial strings and
-;; regular expressions to find files, buffers, and commands more efficiently.
-;; This combination provides a powerful and customizable completion experience.
-(use-package orderless
-  :ensure t
-  :straight t
-  :defer t                                    ;; Load Orderless on demand.
-  :after vertico                              ;; Ensure Vertico is loaded before Orderless.
-  :init
-  (setq completion-styles '(orderless basic)  ;; Set the completion styles.
-        completion-category-defaults nil      ;; Clear default category settings.
-        completion-category-overrides '((file (styles partial-completion))))) ;; Customize file completion styles.
-
-
-;;; MARGINALIA
-;; Marginalia enhances the completion experience in Emacs by adding
-;; additional context to the completion candidates. This includes
-;; helpful annotations such as documentation and other relevant
-;; information, making it easier to choose the right option.
-(use-package marginalia
-  :ensure t
-  :straight t
-  :hook
-  (after-init . marginalia-mode))
-
-
-;;; CONSULT
-;; Consult provides powerful completion and narrowing commands for Emacs.
-;; It integrates well with other completion frameworks like Vertico, enabling
-;; features like previews and enhanced register management. It's useful for
-;; navigating buffers, files, and xrefs with ease.
-(use-package consult
-  :ensure t
-  :straight t
-  :defer t
-  :init
-  ;; Enhance register preview with thin lines and no mode line.
-  (advice-add #'register-preview :override #'consult-register-window)
-
-  ;; Use Consult for xref locations with a preview feature.
-  (setq xref-show-xrefs-function #'consult-xref
-        xref-show-definitions-function #'consult-xref))
-
-
-;;; EMBARK
-;; Embark provides a powerful contextual action menu for Emacs, allowing
-;; you to perform various operations on completion candidates and other items.
-;; It extends the capabilities of completion frameworks by offering direct
-;; actions on the candidates.
-;; Just `<leader> .' over any text, explore it :)
-(use-package embark
-  :ensure t
-  :straight t
-  :defer t)
-
-
-;;; EMBARK-CONSULT
-;; Embark-Consult provides a bridge between Embark and Consult, ensuring
-;; that Consult commands, like previews, are available when using Embark.
-(use-package embark-consult
-  :ensure t
-  :straight t
-  :hook
-  (embark-collect-mode . consult-preview-at-point-mode)) ;; Enable preview in Embark collect mode.
-
-
-
-;;; MARKDOWN-MODE
-;; Markdown Mode provides support for editing Markdown files in Emacs,
-;; enabling features like syntax highlighting, previews, and more.
-;; It’s particularly useful for README files, as it can be set
-;; to use GitHub Flavored Markdown for enhanced compatibility.
-(use-package markdown-mode
-  :defer t
-  :straight t
-  :ensure t
-  :mode ("README\\.md\\'" . gfm-mode)            ;; Use gfm-mode for README.md files.
-  :init (setq markdown-command "multimarkdown")) ;; Set the Markdown processing command.
-
-
-;;; CORFU
-;; Corfu Mode provides a text completion framework for Emacs.
-;; It enhances the editing experience by offering context-aware
-;; suggestions as you type.
-;; Corfu Mode is highly customizable and can be integrated with
-;; various modes and languages.
-(use-package corfu
-  :ensure t
-  :straight t
-  :defer t
-  :custom
-  (corfu-auto nil)                        ;; Only completes when hitting TAB
-  ;; (corfu-auto-delay 0)                ;; Delay before popup (enable if corfu-auto is t)
-  (corfu-auto-prefix 1)                  ;; Trigger completion after typing 1 character
-  (corfu-quit-no-match t)                ;; Quit popup if no match
-  (corfu-scroll-margin 5)                ;; Margin when scrolling completions
-  (corfu-max-width 50)                   ;; Maximum width of completion popup
-  (corfu-min-width 50)                   ;; Minimum width of completion popup
-  (corfu-popupinfo-delay 0.5)            ;; Delay before showing documentation popup
-  :init
-  (global-corfu-mode)
-  (corfu-popupinfo-mode t))
-
-
-
-;;; LSP
-;; Emacs comes with an integrated LSP client called `eglot', which offers basic LSP functionality. ;; However, `eglot' has limitations, such as not supporting multiple language servers
-;; simultaneously within the same buffer (e.g., handling both TypeScript, Tailwind and ESLint
-;; LSPs together in a React project). For this reason, the more mature and capable
-;; `lsp-mode' is included as a third-party package, providing advanced IDE-like features
-;; and better support for multiple language servers and configurations.
-;;
-;; NOTE: To install or reinstall an LSP server, use `M-x install-server RET`.
-;;       As with other editors, LSP configurations can become complex. You may need to
-;;       install or reinstall the server for your project due to version management quirks
-;;       (e.g., asdf or nvm) or other issues.
-;;       Fortunately, `lsp-mode` has a great resource site:
-;;       https://emacs-lsp.github.io/lsp-mode/
-
-
-;;; ELDOC-BOX
-;; eldoc-box enhances the default Eldoc experience by displaying documentation in a popup box,
-;; usually in a child frame. This makes it easier to read longer docstrings without relying on
-;; the minibuffer. It integrates seamlessly with Eldoc and activates when Eldoc is active.
-;; Useful for graphical Emacs; terminal users may want to fall back to `eldoc-box-display-at-point-mode'.
-(use-package eldoc-box
-  :ensure t
-  :straight t
-  :defer t)
-
-
-;;; DIFF-HL
-;; The `diff-hl' package provides visual indicators for version control changes
-;; directly in the margin of the buffer, showing lines added, deleted, or changed.
-;; This is useful for tracking modifications while you edit files. When enabled,
-;; it automatically activates in every buffer that has a corresponding version
-;; control backend, offering a seamless experience.
-;;
-;; In comparison, Neovim users often rely on plugins like `gitsigns.nvim' or
-;; `vim-signify', which provide similar functionalities by displaying Git
-;; changes in the gutter and offer additional features like highlighting
-;; changed lines and displaying blame information. `diff-hl' aims to provide
-;; a comparable experience in Emacs with its own set of customizations.
-(use-package diff-hl
-  :defer t
-  :straight t
-  :ensure t
-  :hook
-  (find-file . (lambda ()
-                 (global-diff-hl-mode)           ;; Enable Diff-HL mode for all files.
-                 (diff-hl-flydiff-mode)          ;; Automatically refresh diffs.
-                 (diff-hl-margin-mode)))         ;; Show diff indicators in the margin.
-  :custom
-  (diff-hl-side 'left)                           ;; Set the side for diff indicators.
-  (diff-hl-margin-symbols-alist '((insert . "┃") ;; Customize symbols for each change type.
-                                  (delete . "-")
-                                  (change . "┃")
-                                  (unknown . "┆")
-                                  (ignored . "i"))))
-
-
-;;; MAGIT
-;; `magit' is a powerful Git interface for Emacs that provides a complete
-;; set of features to manage Git repositories. With its intuitive interface,
-;; you can easily stage, commit, branch, merge, and perform other Git
-;; operations directly from Emacs. Magit’s powerful UI allows for a seamless
-;; workflow, enabling you to visualize your repository's history and manage
-;; changes efficiently.
-;;
-;; In the Neovim ecosystem, similar functionality is provided by plugins such as
-;; `fugitive.vim', which offers a robust Git integration with commands that
-;; allow you to perform Git operations directly within Neovim. Another popular
-;; option is `neogit', which provides a more modern and user-friendly interface
-;; for Git commands in Neovim, leveraging features like diff views and staging
-;; changes in a visual format. Both of these plugins aim to replicate and
-;; extend the powerful capabilities that Magit offers in Emacs.
-(use-package magit
-  :ensure t
-  :straight t
-  :config
-  (if ek-use-nerd-fonts   ;; Check if nerd fonts are being used
-	  (setopt magit-format-file-function #'magit-format-file-nerd-icons)) ;; Turns on magit nerd-icons
-  :defer t)
-
-
-;;; XCLIP
-;; `xclip' is an Emacs package that integrates the X Window System clipboard
-;; with Emacs. It allows seamless copying and pasting between Emacs and other
-;; applications using the clipboard. When `xclip' is enabled, any text copied
-;; in Emacs can be pasted in other applications, and vice versa, providing a
-;; smooth workflow when working across multiple environments.
-(use-package xclip
-  :ensure t
-  :straight t
-  :defer t
-  :hook
-  (after-init . xclip-mode))     ;; Enable xclip mode after initialization.
-
-
-;;; INDENT-GUIDE
-;; The `indent-guide' package provides visual indicators for indentation levels
-;; in programming modes, making it easier to see code structure at a glance.
-;; It draws vertical lines (by default, a character of your choice) at each
-;; level of indentation, helping to improve readability and navigation within
-;; the code.
-(use-package indent-guide
-  :defer t
-  :straight t
-  :ensure t
-  :hook
-  (prog-mode . indent-guide-mode)  ;; Activate indent-guide in programming modes.
-  :config
-  (setq indent-guide-char "│"))    ;; Set the character used for the indent guide.
-
-
-;;; ADD-NODE-MODULES-PATH
-;; The `add-node-modules-path' package ensures that Emacs uses the local
-;; `node_modules/.bin' for a project rather than globally installed binaries.
-;; This is essential in JavaScript/TypeScript projects where different versions
-;; of tools like `eslint' and `typescript-language-server' might be needed
-;; per project.
-;;
-;; This setup helps prevent conflicts between global and local versions of
-;; Node.js tools and ensures consistency across different environments.
-;;
-;; Example in the wild: This is an example of a real-world issue often faced
-;; by developers using modern tech stacks. When working on multiple projects
-;; with different dependencies, Emacs must use the correct local versions
-;; instead of relying on globally installed packages. This configuration
-;; ensures that the environment is accurate and project-specific tools are
-;; properly utilized.
-(use-package add-node-modules-path
-  :ensure t
-  :straight t
-  :defer t
-  :custom
-  ;; Makes sure you are using the local bin for your
-  ;; node project. Local eslint, typescript server...
-  (eval-after-load 'typescript-ts-mode
-    '(add-hook 'typescript-ts-mode-hook #'add-node-modules-path))
-  (eval-after-load 'tsx-ts-mode
-    '(add-hook 'tsx-ts-mode-hook #'add-node-modules-path))
-  (eval-after-load 'typescriptreact-mode
-    '(add-hook 'typescriptreact-mode-hook #'add-node-modules-path))
-  (eval-after-load 'js-mode
-    '(add-hook 'js-mode-hook #'add-node-modules-path)))
-
-
-;; EVIL
-;; The `evil' package provides Vim emulation within Emacs, allowing
-;; users to edit text in a modal way, similar to how Vim
-;; operates. This setup configures `evil-mode' to enhance the editing
-;; experience.
-(use-package evil
-  :ensure t
-  :straight t
-  :defer t
-  :hook
-  (after-init . evil-mode)
-  :init
-  (setq evil-want-integration t)      ;; Integrate `evil' with other Emacs features (optional as it's true by default).
-  (setq evil-want-keybinding nil)     ;; Disable default keybinding to set custom ones.
-  (setq evil-want-C-u-scroll t)       ;; Makes C-u scroll
-  (setq evil-want-C-u-delete t)       ;; Makes C-u delete on insert mode
-  (setq evil-want-Y-yank-to-eol t)     ;; Makes Y yank from point to end of line
-  :config
-  (evil-set-undo-system 'undo-tree)   ;; Uses the undo-tree package as the default undo system
-
-  ;; Set the leader key to space for easier access to custom commands. (setq evil-want-leader t)
-  (setq evil-leader/in-all-states t)  ;; Make the leader key available in all states.
-  (setq evil-want-fine-undo t)        ;; Evil uses finer grain undoing steps
-
-  ;; set the cursor mode on insert mode to be on insert mode
-  (setq evil-insert-state-cursor '((bar . 10) "white")
-        evil-normal-state-cursor '(box "white"))
-  
-  
-  ;; Define the leader key as Space
-  (evil-set-leader 'normal (kbd "SPC"))
-  (evil-set-leader 'visual (kbd "SPC"))
-
-  ;; Keybindings for searching and finding files.
-  (evil-define-key 'normal 'global (kbd "<leader> s f") 'consult-find)
-  (evil-define-key 'normal 'global (kbd "<leader> s g") 'consult-grep)
-  (evil-define-key 'normal 'global (kbd "<leader> s G") 'consult-git-grep)
-  (evil-define-key 'normal 'global (kbd "<leader> s r") 'consult-ripgrep)
-  (evil-define-key 'normal 'global (kbd "<leader> s h") 'consult-info)
-  (evil-define-key 'normal 'global (kbd "<leader> /") 'consult-line)
-
-  ;; Flymake navigation
-  (evil-define-key 'normal 'global (kbd "<leader> x x") 'consult-flymake);; Gives you something like `trouble.nvim'
-  (evil-define-key 'normal 'global (kbd "] d") 'flymake-goto-next-error) ;; Go to next Flymake error
-  (evil-define-key 'normal 'global (kbd "[ d") 'flymake-goto-prev-error) ;; Go to previous Flymake error
-
-  ;; Dired commands for file management
-  (evil-define-key 'normal 'global (kbd "<leader> x d") 'dired)
-  (evil-define-key 'normal 'global (kbd "<leader> x j") 'dired-jump)
-  (evil-define-key 'normal 'global (kbd "<leader> x f") 'find-file)
-
-  ;; Diff-HL navigation for version control
-  (evil-define-key 'normal 'global (kbd "] c") 'diff-hl-next-hunk) ;; Next diff hunk
-  (evil-define-key 'normal 'global (kbd "[ c") 'diff-hl-previous-hunk) ;; Previous diff hunk
-
-  ;; NeoTree command for file exploration
-  (evil-define-key 'normal 'global (kbd "<leader> e e") 'neotree-toggle)
-  (evil-define-key 'normal 'global (kbd "<leader> e d") 'dired-jump)
-
-  ;; Magit keybindings for Git integration
-  (evil-define-key 'normal 'global (kbd "<leader> g g") 'magit-status)      ;; Open Magit status
-  (evil-define-key 'normal 'global (kbd "<leader> g l") 'magit-log-current) ;; Show current log
-  (evil-define-key 'normal 'global (kbd "<leader> g d") 'magit-diff-buffer-file) ;; Show diff for the current file
-  (evil-define-key 'normal 'global (kbd "<leader> g D") 'diff-hl-show-hunk) ;; Show diff for a hunk
-  (evil-define-key 'normal 'global (kbd "<leader> g b") 'vc-annotate)       ;; Annotate buffer with version control info
-
-  ;; Buffer management keybindings
-  (evil-define-key 'normal 'global (kbd "] b") 'switch-to-next-buffer) ;; Switch to next buffer
-  (evil-define-key 'normal 'global (kbd "[ b") 'switch-to-prev-buffer) ;; Switch to previous buffer
-  (evil-define-key 'normal 'global (kbd "<leader> b i") 'consult-buffer) ;; Open consult buffer list
-  (evil-define-key 'normal 'global (kbd "<leader> b b") 'ibuffer) ;; Open Ibuffer
-  (evil-define-key 'normal 'global (kbd "<leader> b d") 'kill-current-buffer) ;; Kill current buffer
-  (evil-define-key 'normal 'global (kbd "<leader> b k") 'kill-current-buffer) ;; Kill current buffer
-  (evil-define-key 'normal 'global (kbd "<leader> b x") 'kill-current-buffer) ;; Kill current buffer
-  (evil-define-key 'normal 'global (kbd "<leader> b s") 'save-buffer) ;; Save buffer
-  (evil-define-key 'normal 'global (kbd "<leader> b l") 'consult-buffer) ;; Consult buffer
-  (evil-define-key 'normal 'global (kbd "<leader>SPC") 'consult-buffer) ;; Consult buffer
-
-  ;; Project management keybindings
-  (evil-define-key 'normal 'global (kbd "<leader> p b") 'consult-project-buffer) ;; Consult project buffer
-  (evil-define-key 'normal 'global (kbd "<leader> p p") 'project-switch-project) ;; Switch project
-  (evil-define-key 'normal 'global (kbd "<leader> p f") 'project-find-file) ;; Find file in project
-  (evil-define-key 'normal 'global (kbd "<leader> p g") 'project-find-regexp) ;; Find regexp in project
-  (evil-define-key 'normal 'global (kbd "<leader> p k") 'project-kill-buffers) ;; Kill project buffers
-  (evil-define-key 'normal 'global (kbd "<leader> p D") 'project-dired) ;; Dired for project
-
-  ;; Yank from kill ring
-  (evil-define-key 'normal 'global (kbd "P") 'consult-yank-from-kill-ring)
-  (evil-define-key 'normal 'global (kbd "<leader> P") 'consult-yank-from-kill-ring)
-
-  ;; Embark actions for contextual commands
-  (evil-define-key 'normal 'global (kbd "<leader> .") 'embark-act)
-
-  ;; Undo tree visualization
-  (evil-define-key 'normal 'global (kbd "<leader> u") 'undo-tree-visualize)
-
-  ;; Help keybindings
-  (evil-define-key 'normal 'global (kbd "<leader> h i") 'info) ;; Open Info manuals
-  (evil-define-key 'normal 'global (kbd "<leader> h m") 'describe-mode) ;; Describe current mode
-  (evil-define-key 'normal 'global (kbd "<leader> h f") 'describe-function) ;; Describe function
-  (evil-define-key 'normal 'global (kbd "<leader> h v") 'describe-variable) ;; Describe variable
-  (evil-define-key 'normal 'global (kbd "<leader> h k") 'describe-key) ;; Describe key
-
-  ;; Tab navigation
-  (evil-define-key 'normal 'global (kbd "] t") 'tab-next) ;; Go to next tab
-  (evil-define-key 'normal 'global (kbd "[ t") 'tab-previous) ;; Go to previous tab
-
-
-  ;; Custom example. Formatting with prettier tool.
-  (evil-define-key 'normal 'global (kbd "<leader> m p")
-                   (lambda ()
-                     (interactive)
-                     (shell-command (concat "prettier --write " (shell-quote-argument (buffer-file-name))))
-                     (revert-buffer t t t)))
-
-  ;; LSP commands keybindings
-  (evil-define-key 'normal lsp-mode-map
-                   ;; (kbd "gd") 'lsp-find-definition                ;; evil-collection already provides gd
-                   (kbd "gr") 'lsp-find-references                   ;; Finds LSP references
-                   (kbd "<leader> c a") 'lsp-execute-code-action     ;; Execute code actions
-                   (kbd "<leader> r n") 'lsp-rename                  ;; Rename symbol
-                   (kbd "gI") 'lsp-find-implementation               ;; Find implementation
-                   (kbd "<leader> l f") 'lsp-format-buffer)          ;; Format buffer via lsp
-
-
-  (defun ek/lsp-describe-and-jump ()
-    "Show hover documentation and jump to *lsp-help* buffer."
-    (interactive)
-    (lsp-describe-thing-at-point)
-    (let ((help-buffer "*lsp-help*"))
-      (when (get-buffer help-buffer)
-        (switch-to-buffer-other-window help-buffer))))
-
-  ;; Emacs 31 finally brings us support for 'floating windows' (a.k.a. "child frames")
-  ;; to terminal Emacs. If you're still using 30, docs will be shown in a buffer at the
-  ;; inferior part of your frame.
-  (evil-define-key 'normal 'global (kbd "K")
-    (if (>= emacs-major-version 31)
-        #'eldoc-box-help-at-point
-        #'ek/lsp-describe-and-jump))
-
-  ;; Commenting functionality for single and multiple lines
-  (evil-define-key 'normal 'global (kbd "gcc")
-                   (lambda ()
-                     (interactive)
-                     (if (not (use-region-p))
-                         (comment-or-uncomment-region (line-beginning-position) (line-end-position)))))
-
-  (evil-define-key 'visual 'global (kbd "gc")
-                   (lambda ()
-                     (interactive)
-                     (if (use-region-p)
-                         (comment-or-uncomment-region (region-beginning) (region-end)))))
-
-  ;; Enable evil mode
-  (evil-mode 1))
-
-
-;; EVIL COLLECTION
-;; The `evil-collection' package enhances the integration of
-;; `evil-mode' with various built-in and third-party packages. It
-;; provides a better modal experience by remapping keybindings and
-;; commands to fit the `evil' style.
-(use-package evil-collection
-  :defer t
-  :straight t
-  :ensure t
-  :custom
-  (evil-collection-want-find-usages-bindings t)
-  ;; Hook to initialize `evil-collection' when `evil-mode' is activated.
-  :hook
-  (evil-mode . evil-collection-init))
-
-
-;; EVIL SURROUND
-;; The `evil-surround' package provides text object surround
-;; functionality for `evil-mode'. This allows for easily adding,
-;; changing, or deleting surrounding characters such as parentheses,
-;; quotes, and more.
-;;
-;; With this you can change 'hello there' with ci'" to have
-;; "hello there" and cs"<p> to get <p>hello there</p>.
-;; More examples here:
-;; - https://github.com/emacs-evil/evil-surround?tab=readme-ov-file#examples
-(use-package evil-surround
-  :ensure t
-  :straight t
-  :after evil-collection
-  :config
-  (global-evil-surround-mode 1))
-
-
-;; EVIL MATCHIT
-;; The `evil-matchit' package extends `evil-mode' by enabling
-;; text object matching for structures such as parentheses, HTML
-;; tags, and other paired delimiters. This makes it easier to
-;; navigate and manipulate code blocks.
-;; Just use % for jumping between matching structures to check it out.
-(use-package evil-matchit
-  :ensure t
-  :straight t
-  :after evil-collection
-  :config
-  (global-evil-matchit-mode 1))
-
-
-;; UNDO TREE
-;; The `undo-tree' package provides an advanced and visual way to
-;; manage undo history. It allows you to navigate and visualize your
-;; undo history as a tree structure, making it easier to manage
-;; changes in your buffers.
-(use-package undo-tree
-  :defer t
-  :ensure t
-  :straight t
-  :hook
-  (after-init . global-undo-tree-mode)
-  :init
-  (setq undo-tree-visualizer-timestamps t
-        undo-tree-visualizer-diff t
-        ;; Increase undo limits to avoid losing history due to Emacs' garbage collection.
-        ;; These values can be adjusted based on your needs.
-        ;; 10X bump of the undo limits to avoid issues with premature
-        ;; Emacs GC which truncates the undo history very aggressively.
-        undo-limit 800000                     ;; Limit for undo entries.
-        undo-strong-limit 12000000            ;; Strong limit for undo entries.
-        undo-outer-limit 120000000)           ;; Outer limit for undo entries.
-  :config
-  ;; Set the directory where `undo-tree' will save its history files.
-  ;; This keeps undo history across sessions, stored in a cache directory.
-  (setq undo-tree-history-directory-alist '(("." . "~/.emacs.d/.cache/undo"))))
-
-
-;;; RAINBOW DELIMITERS
-;; The `rainbow-delimiters' package provides colorful parentheses, brackets, and braces
-;; to enhance readability in programming modes. Each level of nested delimiter is assigned
-;; a different color, making it easier to match pairs visually.
-(use-package rainbow-delimiters
-  :defer t
-  :straight t
-  :ensure t
-  :hook
-  (prog-mode . rainbow-delimiters-mode))
-
-
-;;; DOTENV
-;; A simple major mode to provide .env files with color highlighting
-(use-package dotenv-mode
-  :defer t
-  :straight t
-  :ensure t
-  :config)
-
-
-
-;;; DOOM MODELINE
-;; The `doom-modeline' package provides a sleek, modern mode-line that is visually appealing
-;; and functional. It integrates well with various Emacs features, enhancing the overall user
-;; experience by displaying relevant information in a compact format.
-(use-package doom-modeline
-  :ensure t
-  :straight t
-  :defer t
-  :custom
-  (doom-modeline-buffer-file-name-style 'buffer-name)  ;; Set the buffer file name style to just the buffer name (without path).
-  (doom-modeline-project-detection 'project)           ;; Enable project detection for displaying the project name.
-  (doom-modeline-buffer-name t)                        ;; Show the buffer name in the mode line.
-  (doom-modeline-vcs-max-length 25)                    ;; Limit the version control system (VCS) branch name length to 25 characters.
-  :hook
-  (after-init . doom-modeline-mode))
-
-;;; UTILITARY FUNCTION TO INSTALL EMACS-KICK
-
-(defun ek/first-install ()
-  "Install tree-sitter grammars and compile packages on first run..."
-  (interactive)                                      ;; Allow this function to be called interactively.
-  (switch-to-buffer "*Messages*")                    ;; Switch to the *Messages* buffer to display installation messages.
-  (message ">>> All required packages installed.")
-  (message ">>> Configuring Emacs-Kick...")
-  (message ">>> Configuring Tree Sitter parsers...")
-  (require 'treesit-auto)
-  (treesit-auto-install-all)                         ;; Install all available Tree Sitter grammars.
-  (message ">>> Configuring Nerd Fonts...")
-  (require 'nerd-icons)
-  (nerd-icons-install-fonts)                         ;; Install all available nerd-fonts
-  (message ">>> Emacs-Kick installed! Press any key to close the installer and open Emacs normally. First boot will compile some extra stuff :)")
-  (read-key)                                         ;; Wait for the user to press any key.
-  (kill-emacs))                                      ;; Close Emacs after installation is complete.
-
-(provide 'init)
+
+(setq vc-git-print-log-follow t
+      ;; Remove obsolete version control systems to enhance file loading
+      ;; performance, especially over TRAMP:
+      ;;   - SCCS: A historical version control system.
+      ;;   - SRC: A niche system with limited adoption.
+      ;;   - Bzr: Obsolete. Even Canonical migrated to Git.
+      ;;   - CVS: Largely superseded by newer version control systems.
+      ;; Exception:
+      ;;   - RCS: Obsolete, but still used by some sysadmins to version
+      ;;     individual files, including files under /etc.
+      vc-handled-backends '(Git SVN Hg RCS)
+      vc-git-diff-switches '("--histogram"))  ; Faster algorithm for diffing.
+
+;;; Auto save
+
+;; Enable auto-save to safeguard against crashes or data loss. The
+;; `recover-file' or `recover-session' functions can be used to restore
+;; auto-saved data.
+(setq auto-save-no-message t)
+
+(when noninteractive
+  ;; The command line interface
+  (setq enable-dir-local-variables nil)
+  (setq-default case-fold-search nil))
+
+(setq
+ ;; Do not auto-disable auto-save after deleting large chunks of text.
+ auto-save-include-big-deletions t
+ auto-save-list-file-prefix (expand-file-name "autosave/" user-emacs-directory)
+ tramp-auto-save-directory (expand-file-name "tramp-autosave/" user-emacs-directory))
+
+(defun minimal-emacs-setup-auto-save-transforms ()
+  "Configure `auto-save-file-name-transforms' for local and remote files.
+This should be called after changing `auto-save-list-file-prefix'."
+  (setq auto-save-file-name-transforms
+        `(("\\`/[^/]*:\\([^/]*/\\)*\\([^/]*\\)\\'"
+           ;; Redirect TRAMP (remote) file auto-saves to the local machine
+           ;; (prefixed with "tramp-") to prevent Emacs from hanging due to
+           ;; network latency during auto-save operations.
+           ,(file-name-concat auto-save-list-file-prefix "tramp-\\2-") sha1)
+          ("\\`/\\([^/]+/\\)*\\([^/]+\\)\\'"
+           ;; Redirect absolute file paths auto-saves to the
+           ;; `auto-save-list-file-prefix' directory. This appends the base
+           ;; filename to the prefix, avoiding #file.txt# files across the
+           ;; system.
+           ,(file-name-concat auto-save-list-file-prefix "\\2-") sha1)))
+
+  (when (memq system-type '(windows-nt cygwin ms-dos))
+    (push `("\\`\\(/\\|[a-zA-Z]:/\\|//\\)\\([^/]+/\\)*\\([^/]+\\)\\'"
+            ,(file-name-concat auto-save-list-file-prefix "\\3-") sha1)
+          auto-save-file-name-transforms)))
+
+(minimal-emacs-setup-auto-save-transforms)
+
+;; Ensure the directory for auto-save session logs exists with restricted
+;; permissions.
+(when auto-save-default
+  (let ((auto-save-dir (file-name-directory auto-save-list-file-prefix)))
+    (unless (file-directory-p auto-save-dir)
+      (with-file-modes #o700
+        (make-directory auto-save-dir t)))))
+
+(setq kill-buffer-delete-auto-save-files t
+
+      ;; Remove duplicates from the kill ring to reduce clutter
+      kill-do-not-save-duplicates t
+
+      ;; Preserve the system clipboard before Emacs delete/kill operations. By
+      ;; default, deleting text in Emacs overwrites your system clipboard. For
+      ;; example, if you copy a link from a browser, switch to Emacs, and delete
+      ;; some text, your copied link is lost. This setting fixes that by pushing
+      ;; the clipboard contents into your paste history right before the
+      ;; deletion, ensuring external data remains retrievable via `yank-pop'.
+      save-interprogram-paste-before-kill t)
+
+;;; Auto revert
+;; Auto-revert in Emacs is a feature that automatically updates the contents of
+;; a buffer to reflect changes made to the underlying file.
+
+;; Revert other buffers (e.g, Dired)
+(setq global-auto-revert-non-file-buffers t
+      global-auto-revert-ignore-modes '(Buffer-menu-mode))  ; Resolve issue #29
+
+;;; recentf
+
+;; `recentf' maintains a list of recently accessed files.
+(setq recentf-max-saved-items 210
+      recentf-max-menu-items 15)
+
+;;; saveplace
+
+;; Enables Emacs to remember the last location within a file upon reopening.
+(setq save-place-file (expand-file-name "saveplace" user-emacs-directory))
+
+;;; savehist
+
+;; `savehist-mode' is an Emacs feature that preserves the minibuffer history
+;; between sessions.
+(setq history-length 300
+      savehist-additional-variables
+      '(register-alist                    ; macros
+        mark-ring global-mark-ring        ; marks
+        search-ring regexp-search-ring))  ; searches
+
+;;; Frames and windows
+
+(setq resize-mini-windows 'grow-only
+      max-mini-window-height 0.33
+
+      ;; The native border "uses" a pixel of the fringe on the rightmost
+      ;; splits, whereas `window-divider-mode' does not.
+      window-divider-default-bottom-width 1
+      window-divider-default-places t
+      window-divider-default-right-width 1)
+
+;;; Scrolling
+
+(setq
+ ;; Enables faster scrolling. This may result in brief periods of inaccurate
+ ;; syntax highlighting, which should quickly self-correct.
+ fast-but-imprecise-scrolling t
+
+ ;; Move point to top/bottom of buffer before signaling a scrolling error.
+ scroll-error-top-bottom t
+
+ ;; Keep screen position if scroll command moved it vertically out of the
+ ;; window.
+ scroll-preserve-screen-position t
+
+ ;; Emacs recenters the window when the cursor moves past
+ ;; `scroll-conservatively' lines beyond the window edge. A value over 101
+ ;; disables recentering; the default (0) is too eager.
+ scroll-conservatively 11
+
+ ;; 1. Preventing automatic adjustments to `window-vscroll' for long lines.
+ ;; 2. Resolving the issue of random half-screen jumps during scrolling.
+ auto-window-vscroll nil
+
+ ;; Horizontal scrolling
+ hscroll-margin 2
+ hscroll-step 1)
+
+;; Emacs 29
+(when (memq 'context-menu minimal-emacs-ui-features)
+  (when (and (display-graphic-p) (fboundp 'context-menu-mode))
+    (add-hook 'after-init-hook #'context-menu-mode)))
+
+;;; Cursor
+
+;; The blinking cursor is distracting and interferes with cursor settings in
+;; some minor modes that try to change it buffer-locally (e.g., Treemacs).
+(when (bound-and-true-p blink-cursor-mode)
+  (blink-cursor-mode -1))
+
+(setq
+ ;; Don't blink the paren matching the one at point, it's too distracting.
+ blink-matching-paren nil
+
+ ;; Reduce rendering/line scan work by not rendering cursors or regions in
+ ;; non-focused windows.
+ highlight-nonselected-windows nil)
+
+;;; Text editing, indent, font, and formatting
+
+(setq
+ ;; Avoid automatic frame resizing when adjusting settings.
+ global-text-scale-adjust-resizes-frames nil
+
+ ;; A longer delay can be annoying as it causes a noticeable pause after each
+ ;; deletion, disrupting the flow of editing.
+ delete-pair-blink-delay 0.03)
+
+(setq-default
+ ;; Saves CPU cycles by preventing the display engine from continually
+ ;; calculating and redrawing hollow cursors in inactive windows.
+ cursor-in-non-selected-windows nil
+
+ ;; Continue wrapped lines at whitespace rather than breaking in the
+ ;; middle of a word.
+ word-wrap t
+
+ ;; Disable wrapping by default due to its performance cost.
+ truncate-lines t
+
+ ;; Configure automatic indentation to be triggered exclusively by newline and
+ ;; DEL (backspace) characters.
+ electric-indent-chars '(?\n ?\^?)
+
+ ;; Prefer spaces over tabs. Spaces offer a more consistent default compared to
+ ;; 8-space tabs. This setting can be adjusted on a per-mode basis as needed.
+ indent-tabs-mode nil
+ tab-width 4
+
+ ;; We often split terminals and editor windows or place them side-by-side,
+ ;; making use of the additional horizontal space.
+ fill-column 80)
+
+(setq
+ ;; If enabled and `truncate-lines' is nil, soft wrapping will not occur when
+ ;; the window is narrower than `truncate-partial-width-windows' characters.
+ truncate-partial-width-windows nil
+
+ ;; Enable indentation and completion using the TAB key
+ tab-always-indent 'complete
+ tab-first-completion 'word-or-paren-or-punct
+
+ ;; Perf: Reduce command completion overhead.
+ read-extended-command-predicate #'command-completion-default-include-p
+
+ ;; Enable multi-line commenting which ensures that `comment-indent-new-line'
+ ;; properly continues comments onto new lines.
+ comment-multi-line t
+
+ ;; Ensures that empty lines within the commented region are also commented out.
+ ;; This prevents unintended visual gaps and maintains a consistent appearance.
+ comment-empty-lines t
+
+ ;; Disable the obsolete practice of end-of-line spacing.
+ sentence-end-double-space nil
+
+ ;; According to the POSIX, a line is defined as "a sequence of zero or more
+ ;; non-newline characters followed by a terminating newline".
+ require-final-newline t
+
+ ;; Eliminate delay before highlighting search matches
+ lazy-highlight-initial-delay 0
+
+ ;; Only affect leading indentation. This prevents destroying mid-line visual
+ ;; alignments, such as aligning variable assignments or trailing comments, by
+ ;; ensuring spaces in the middle of a line are never converted to tabs.
+ tabify-regexp (rx line-start (zero-or-more ?\t) ?\s (one-or-more blank))
+
+ ;; Prevent Emacs filling commands (such as `fill-paragraph', `fill-region',
+ ;; `auto-fill-mode', and Evil's `gq' operator) from inserting line breaks
+ ;; inside text that is currently hidden via text properties. This prevents
+ ;; accidental corruption of folded outlines (e.g., in Org or Outline mode) and
+ ;; concealed markup (e.g., hidden Markdown URLs).
+ fill-nobreak-invisible t)
+
+;;; Filetype
+
+(setq
+ ;; Do not notify the user each time Python tries to guess the indent offset
+ python-indent-guess-indent-offset-verbose nil
+ sh-indent-after-continuation 'always)
+
+;;; Dired and ls-lisp
+
+(setq dired-free-space nil
+      dired-deletion-confirmer 'y-or-n-p
+      dired-filter-verbose nil
+      dired-recursive-deletes 'top
+      dired-recursive-copies 'always
+      dired-vc-rename-file t
+      dired-create-destination-dirs 'ask
+      ;; Suppress Dired buffer kill prompt for deleted dirs
+      dired-clean-confirm-killing-deleted-buffers nil
+
+      auto-revert-remote-files nil
+
+      ;; Auto refresh Dired buffers, but only if the directory's modification
+      ;; time has changed on disk. Using `dired-directory-changed-p' is
+      ;; efficient: it avoids the unconditional re-renders of `t', and skips the
+      ;; heavy overhead of `dired-buffer-stale-p' (which makes blocking I/O
+      ;; calls for every inserted subdirectory, causing UI freezes on
+      ;; remote/network drives).
+      dired-auto-revert-buffer 'dired-directory-changed-p)
+
+;; Automatically revert destination Dired buffers after file operations
+;; (e.g., copying or renaming), but skip remote directories to prevent
+;; TRAMP network latency and UI freezes.
+(defun minimal-emacs--local-dir-p (dir)
+  "Return non-nil if DIR is a local directory."
+  (not (file-remote-p dir)))
+
+(setq dired-do-revert-buffer #'minimal-emacs--local-dir-p
+
+      ;; dired-omit-mode
+      dired-omit-verbose nil
+      dired-omit-files "\\`[.]\\'"
+
+      ls-lisp-verbosity nil
+      ls-lisp-dirs-first t)
+
+;;; Ediff
+
+;; Configure Ediff to use a single frame and split windows horizontally
+(setq ediff-window-setup-function 'ediff-setup-windows-plain
+      ediff-split-window-function 'split-window-horizontally)
+
+;;; Diff
+
+;; Move +/- indicators to the fringe for cleaner diffs
+(setq diff-font-lock-prettify t)
+
+;;; Help
+
+(setq
+ ;; Enhance `apropos' and related functions to perform more extensive searches
+ apropos-do-all t
+
+ ;; Fixes #11: Prevents help command completion from triggering autoload.
+ ;; Loading additional files for completion can slow down help commands and may
+ ;; unintentionally execute initialization code from some libraries.
+ help-enable-completion-autoload nil
+ help-enable-autoload nil
+ help-enable-symbol-autoload nil
+ help-clean-buttons t
+ help-window-select t)  ;; Focus new help windows when opened
+
+;;; Eglot
+
+(setq eglot-report-progress init-file-debug ; Prevent minibuffer spam
+      eglot-autoshutdown t ; Shut down after killing last managed buffer
+
+      ;; A setting of 0 means Eglot will not block the UI at all, allowing Emacs
+      ;; to remain fully responsive, although LSP features will only become
+      ;; available once the connection is established in the background.
+      eglot-sync-connect 0
+
+      ;; Activate Eglot in cross-referenced non-project files
+      eglot-extend-to-xref t
+
+      ;; Disable margin indicators to prevent line-height shifts caused by emoji
+      ;; font rendering issues. This disables both `left-fringe' and `margin'
+      ;; indicators.
+      eglot-code-action-indications '(eldoc-hint))
+
+;; Eglot optimization
+(if init-file-debug
+    (setq eglot-events-buffer-config '(:size 2000000 :format full))
+  ;; This reduces log clutter to improves performance.
+  (with-no-warnings
+    (setq eglot-events-buffer-size 0))  ; Deprecated
+  (setq jsonrpc-event-hook nil
+        ;; Reduce memory usage and avoid cluttering *EGLOT events* buffer
+        eglot-events-buffer-config '(:size 0 :format short)))
+
+;;; Flymake
+
+(setq flymake-show-diagnostics-at-end-of-line nil
+      flymake-wrap-around nil)
+
+;;; hl-line-mode
+
+;; Highlighting the current window, reducing clutter and improving performance
+(setq hl-line-sticky-flag nil
+      global-hl-line-sticky-flag nil)
+
+;;; icomplete
+
+;; Do not delay displaying completion candidates in `fido-mode' or
+;; `fido-vertical-mode'
+(setq icomplete-compute-delay 0.01)
+
+;;; flyspell
+
+;; Improves flyspell performance by preventing messages from being displayed for
+;; each word when checking the entire buffer.
+(setq flyspell-issue-message-flag nil
+      flyspell-issue-welcome-flag nil)
+
+;;; ispell
+
+;; In Emacs 30 and newer, disable Ispell completion to avoid annotation errors
+;; when no `ispell' dictionary is set.
+(setq text-mode-ispell-word-completion nil
+      ispell-silently-savep t)
+
+;;; ibuffer
+
+(setq ibuffer-show-empty-filter-groups nil
+      ibuffer-formats
+      '((mark modified read-only locked
+              " " (name 55 55 :left :elide)
+              " " (size 8 -1 :right)
+              " " (mode 18 18 :left :elide) " " filename-and-process)
+        (mark " " (name 16 -1) " " filename)))
+
+;;; xref
+
+;; Enable completion in the minibuffer instead of the definitions buffer
+(setq xref-show-definitions-function 'xref-show-definitions-completing-read
+      xref-show-xrefs-function 'xref-show-definitions-completing-read)
+
+;;; abbrev
+
+(setq
+ ;; Ensure the abbrev_defs file is stored in the correct location when
+ ;; `user-emacs-directory' is modified, as it defaults to ~/.emacs.d/abbrev_defs
+ ;; regardless of the change.
+ abbrev-file-name (expand-file-name "abbrev_defs" user-emacs-directory)
+
+ save-abbrevs 'silently)
+
+;;; dabbrev
+
+(setq dabbrev-upcase-means-case-search t
+
+      dabbrev-ignored-buffer-modes
+      '(archive-mode image-mode docview-mode tags-table-mode
+                     pdf-view-mode)
+
+      dabbrev-ignored-buffer-regexps
+      '(;; - Buffers starting with a space (internal or temporary buffers)
+        "\\` "
+        ;; Tags files such as ETAGS, GTAGS, RTAGS, TAGS, e?tags, and GPATH,
+        ;; including versions with numeric extensions like <123>
+        "\\(?:\\(?:[EG]?\\|GR\\)TAGS\\|e?tags\\|GPATH\\)\\(<[0-9]+>\\)?"))
+
+;;; Remove warnings from narrow-to-region, upcase-region...
+
+(dolist (cmd '(list-timers narrow-to-region narrow-to-page
+                           upcase-region downcase-region list-threads
+                           erase-buffer scroll-left set-goal-column))
+  (put cmd 'disabled nil))
+
+(with-eval-after-load 'dired
+  (put 'dired-find-alternate-file 'disabled nil))
+
+;;; Load post init
+
+(when (and minimal-emacs-load-post-init
+           (fboundp 'minimal-emacs-load-user-init))
+  (minimal-emacs-load-user-init "post-init.el"))
+
+(setq minimal-emacs--success t)
+
+;; Local variables:
+;; byte-compile-warnings: (not free-vars)
+;; End:
+
+;;; init.el ends here
